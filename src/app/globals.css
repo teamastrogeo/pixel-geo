@@ -1,0 +1,134 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Pixel Art Base ─────────────────────────────── */
+:root {
+  --pixel-black:  #000000;
+  --pixel-white:  #ffffff;
+  --pixel-bg:     #0A0E17;
+  --pixel-panel:  #111827;
+  --pixel-border: #1e2d3d;
+  --pixel-green:  #00e436;
+  --pixel-yellow: #ffec27;
+  --pixel-red:    #ff004d;
+  --pixel-blue:   #29adff;
+  --pixel-orange: #ffa300;
+  --pixel-purple: #7e2553;
+  --pixel-teal:   #008751;
+  --pixel-sand:   #c2b280;
+  --pixel-slate:  #5f574f;
+  --pixel-cream:  #fff1e8;
+}
+
+* {
+  box-sizing: border-box;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--pixel-bg);
+  color: var(--pixel-cream);
+  font-family: 'Inter', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* ─── Pixel Border (NES-style double pixel border) ─ */
+.pixel-border {
+  border-style: solid;
+  border-width: 4px;
+  border-color: var(--pixel-cream);
+  box-shadow:
+    0 -4px 0 0 var(--pixel-cream),
+    0  4px 0 0 var(--pixel-cream),
+   -4px 0 0 0 var(--pixel-cream),
+    4px 0 0 0 var(--pixel-cream),
+    0 -8px 0 0 var(--pixel-black),
+    0  8px 0 0 var(--pixel-black),
+   -8px 0 0 0 var(--pixel-black),
+    8px 0 0 0 var(--pixel-black);
+  margin: 8px;
+}
+
+.pixel-border-inset {
+  border: 4px solid var(--pixel-border);
+  box-shadow: inset 2px 2px 0 var(--pixel-black), inset -2px -2px 0 rgba(255,255,255,0.1);
+}
+
+/* ─── Pixel Button ─────────────────────────────── */
+.pixel-btn {
+  display: inline-block;
+  padding: 8px 16px;
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+  font-size: 8px;
+  background: var(--pixel-blue);
+  color: var(--pixel-black);
+  border: 0;
+  cursor: pointer;
+  image-rendering: pixelated;
+  box-shadow:
+    inset -4px -4px 0 rgba(0,0,0,0.4),
+    inset  4px  4px 0 rgba(255,255,255,0.3);
+  transition: transform 50ms steps(1), box-shadow 50ms steps(1);
+}
+
+.pixel-btn:hover {
+  transform: translateY(-2px);
+}
+
+.pixel-btn:active {
+  transform: translateY(2px);
+  box-shadow:
+    inset 4px 4px 0 rgba(0,0,0,0.4),
+    inset -4px -4px 0 rgba(255,255,255,0.1);
+}
+
+.pixel-btn-green  { background: var(--pixel-green); }
+.pixel-btn-yellow { background: var(--pixel-yellow); }
+.pixel-btn-red    { background: var(--pixel-red); color: var(--pixel-white); }
+.pixel-btn-slate  { background: var(--pixel-slate); color: var(--pixel-cream); }
+
+/* ─── Pixel Progress Bar ───────────────────────── */
+.pixel-progress {
+  width: 100%;
+  height: 16px;
+  background: var(--pixel-black);
+  border: 2px solid var(--pixel-cream);
+  position: relative;
+  overflow: hidden;
+}
+
+.pixel-progress-fill {
+  height: 100%;
+  background: var(--pixel-green);
+  transition: width 0.3s steps(10);
+}
+
+/* ─── Sprite Container ─────────────────────────── */
+.sprite {
+  display: inline-block;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* ─── Blinking Cursor ──────────────────────────── */
+.pixel-cursor::after {
+  content: '▮';
+  animation: pixelBlink 1s steps(1) infinite;
+}
+
+@keyframes pixelBlink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+/* ─── Scrollbar ─────────────────────────────────── */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--pixel-black); }
+::-webkit-scrollbar-thumb { background: var(--pixel-blue); }
